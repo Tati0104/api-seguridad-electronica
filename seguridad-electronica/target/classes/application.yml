@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: seguridad-electronica-api
+
+  r2dbc:
+    url: r2dbc:mysql://localhost:3306/tienda_seguridad
+    username: root
+    password: "" # Deja vacío si no tienes contraseña en XAMPP
+    pool:
+      initial-size: 5
+      max-size: 20
+      max-idle-time: 30m
+
+logging:
+  level:
+    root: INFO
+    org.springframework.r2dbc: DEBUG
+    io.asyncer.r2dbc.mysql: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
